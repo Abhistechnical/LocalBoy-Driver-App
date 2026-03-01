@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../providers/booking_provider.dart';
 import '../../models/booking.dart';
+import '../tracking/tourist_tracking_screen.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   final String bookingId;
@@ -95,6 +96,54 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             // Booking Info Card
             _buildBookingInfoCard(),
             const SizedBox(height: 16),
+
+            // Track Driver Button (when ride is in progress)
+            if (_booking!.status == 'in_progress' || _booking!.status == 'accepted')
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton.icon(
+                    onPressed: _booking!.status == 'in_progress'
+                        ? () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => TouristTrackingScreen(
+                                  bookingId: _booking!.id,
+                                  bookingCode: _booking!.bookingCode,
+                                ),
+                              ),
+                            );
+                          }
+                        : null,
+                    icon: Icon(
+                      _booking!.status == 'in_progress'
+                          ? Icons.location_on
+                          : Icons.hourglass_top,
+                      size: 24,
+                    ),
+                    label: Text(
+                      _booking!.status == 'in_progress'
+                          ? 'Track Your Driver'
+                          : 'Waiting for Driver to Start',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4CAF50),
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.grey.shade300,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
 
             // Itinerary Card
             if (_booking!.itinerary != null && _booking!.itinerary!.isNotEmpty)

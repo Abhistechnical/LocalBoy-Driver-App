@@ -67,4 +67,13 @@ class ApiService {
       rethrow;
     }
   }
+
+  // PATCH request
+  Future<Response> patch(String endpoint, {dynamic data}) async {
+    try {
+      return await _dio.patch(endpoint, data: data);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

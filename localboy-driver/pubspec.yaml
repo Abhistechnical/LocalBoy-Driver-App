@@ -1,0 +1,49 @@
+name: localboy_driver_app
+description: Local Boy Driver App - Accept rides and earn
+
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI
+  cupertino_icons: ^1.0.2
+  google_fonts: ^8.0.0
+  
+  # State Management
+  provider: ^6.1.1
+  
+  # HTTP & API
+  dio: ^5.4.0
+  
+  # Storage
+  shared_preferences: ^2.2.2
+  
+  # Maps & Location
+  google_maps_flutter: ^2.5.0
+  geolocator: ^14.0.2
+  
+  # Real-time tracking
+  socket_io_client: ^2.0.3+1
+  
+  # File upload
+  file_picker: ^8.0.0+1
+  
+  # Images
+  cached_network_image: ^3.3.0
+  
+  # Date/Time
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

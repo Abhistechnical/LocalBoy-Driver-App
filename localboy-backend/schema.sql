@@ -27,6 +27,7 @@ CREATE TABLE pois (
 CREATE TABLE bookings (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID REFERENCES users(id),
+    driver_id UUID REFERENCES users(id),
     booking_code VARCHAR(10) UNIQUE,
     trip_date DATE NOT NULL,
     start_time TIME NOT NULL,
@@ -49,10 +50,23 @@ CREATE TABLE itineraries (
     UNIQUE(booking_id, stop_order)
 );
 
+CREATE TABLE driver_documents (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    doc_type VARCHAR(20) NOT NULL,
+    file_path TEXT NOT NULL,
+    original_name VARCHAR(255),
+    status VARCHAR(20) DEFAULT 'pending',
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, doc_type)
+);
+
 CREATE INDEX idx_bookings_user ON bookings(user_id);
 CREATE INDEX idx_bookings_status ON bookings(status);
+CREATE INDEX idx_bookings_driver ON bookings(driver_id);
 CREATE INDEX idx_pois_city ON pois(city);
 CREATE INDEX idx_itineraries_booking ON itineraries(booking_id);
+CREATE INDEX idx_documents_user ON driver_documents(user_id);
 
 INSERT INTO pois (name, description, image_url, category, lat, lng, avg_visit_minutes, priority, city) VALUES
 ('Fort Aguada', 'Historic Portuguese fort with stunning sea views', 'https://images.unsplash.com/photo-1590079537579-63e0c2c9be3a?w=800', 'historical', 15.4909, 73.7732, 45, 9, 'Goa'),

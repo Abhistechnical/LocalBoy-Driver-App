@@ -53,13 +53,25 @@ class AuthProvider with ChangeNotifier {
   }
 
   // Verify OTP
-  Future<bool> verifyOtp(String phone, String otp) async {
+  Future<bool> verifyOtp(
+    String phone,
+    String otp, {
+    String? name,
+    String? email,
+    String? role,
+  }) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      final result = await _authService.verifyOtp(phone, otp);
+      final result = await _authService.verifyOtp(
+        phone,
+        otp,
+        name: name,
+        email: email,
+        role: role,
+      );
       _user = User.fromJson(result['user']);
       _isLoggedIn = true;
       _isLoading = false;

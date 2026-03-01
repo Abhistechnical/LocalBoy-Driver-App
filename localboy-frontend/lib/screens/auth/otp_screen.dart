@@ -140,7 +140,6 @@ class _OtpScreenState extends State<OtpScreen> {
                 const SizedBox(height: 20),
                 TextButton(
                   onPressed: () {
-                    // Resend OTP logic
                     context.read<AuthProvider>().sendOtp(widget.phone);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('OTP resent!')),

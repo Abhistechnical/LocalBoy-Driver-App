@@ -24,7 +24,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    // Navigate based on login status
     if (authProvider.isLoggedIn) {
       Navigator.pushReplacement(
         context,

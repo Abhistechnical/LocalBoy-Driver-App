@@ -20,6 +20,13 @@ export class Booking {
   @JoinColumn({ name: 'user_id' })
   user: User;
 
+  @Column({ nullable: true })
+  driver_id: string;
+
+  @ManyToOne(() => User, { nullable: true })
+  @JoinColumn({ name: 'driver_id' })
+  driver: User;
+
   @Column({ unique: true })
   booking_code: string;
 

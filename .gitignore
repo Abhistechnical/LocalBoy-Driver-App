@@ -1,0 +1,39 @@
+# Directories
+node_modules/
+build/
+dist/
+.dart_tool/
+.pub-cache/
+.pub/
+
+# Secrets
+.env
+.env*
+! .env.example
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Flutter/Android/iOS specific
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh

@@ -12,17 +12,17 @@ export class AuthService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private jwtService: JwtService,
-  ) {}
+  ) { }
 
   // eslint-disable-next-line @typescript-eslint/require-await
   async sendOtp(phone: string): Promise<any> {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    
+
     this.otpStore.set(phone, otp);
     setTimeout(() => this.otpStore.delete(phone), 5 * 60 * 1000);
 
     console.log(`📱 OTP for ${phone}: ${otp}`);
-    
+
     return {
       success: true,
       message: 'OTP sent successfully',
@@ -30,7 +30,13 @@ export class AuthService {
     };
   }
 
-  async verifyOtp(phone: string, otp: string) {
+  async verifyOtp(
+    phone: string,
+    otp: string,
+    name?: string,
+    email?: string,
+    role?: string,
+  ) {
     const storedOtp = this.otpStore.get(phone);
 
     if (!storedOtp || storedOtp !== otp) {
@@ -42,7 +48,16 @@ export class AuthService {
     let user = await this.userRepository.findOne({ where: { phone } });
 
     if (!user) {
-      user = this.userRepository.create({ phone });
+      user = new User();
+      user.phone = phone;
+      if (name) user.name = name;
+      if (email) user.email = email;
+      user.role = role || 'tourist';
+      await this.userRepository.save(user);
+    } else if (name || email) {
+      // Update existing user's name/email if provided
+      if (name) user.name = name;
+      if (email) user.email = email;
       await this.userRepository.save(user);
     }
 

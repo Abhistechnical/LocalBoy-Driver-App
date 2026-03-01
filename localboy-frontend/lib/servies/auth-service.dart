@@ -19,12 +19,23 @@ class AuthService {
   }
 
   // Verify OTP
-  Future<Map<String, dynamic>> verifyOtp(String phone, String otp) async {
+  Future<Map<String, dynamic>> verifyOtp(
+    String phone,
+    String otp, {
+    String? name,
+    String? email,
+    String? role,
+  }) async {
     try {
-      final response = await _api.post('/auth/verify-otp', data: {
+      final data = <String, dynamic>{
         'phone': phone,
         'otp': otp,
-      });
+      };
+      if (name != null) data['name'] = name;
+      if (email != null) data['email'] = email;
+      if (role != null) data['role'] = role;
+
+      final response = await _api.post('/auth/verify-otp', data: data);
 
       // Save token and user
       final token = response.data['token'];
